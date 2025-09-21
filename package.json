@@ -1,0 +1,14 @@
+{
+  "name": "privacy-guardian-2.5",
+  "version": "2.5.0",
+  "description": "Privacy Guardian 2.5 - Advanced PII/PHI detection for LLM prompts",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build process needed - using vanilla JS'",
+    "dev": "echo 'Development mode - load unpacked extension'",
+    "test": "echo 'Tests to be implemented'"
+  },
+  "keywords": ["privacy", "pii", "phi", "chrome-extension", "llm", "security"],
+  "author": "Craig Vachon",
+  "license": "MIT"
+}

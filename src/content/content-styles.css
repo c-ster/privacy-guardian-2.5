@@ -1,0 +1,289 @@
+/**
+ * Privacy Guardian 2.5 - Content Script Styles
+ * Modern, accessible styling for PII/PHI protection UI
+ */
+
+/* Main UI Container */
+.pg-ui-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  z-index: 10000;
+  position: relative;
+}
+
+/* Notification Bar */
+.pg-notification-bar {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: pgSlideIn 0.3s ease-out;
+}
+
+.pg-notification-bar.pg-health-warning {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.pg-notification-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-shield-icon {
+  color: #856404;
+  flex-shrink: 0;
+}
+
+.pg-health-warning .pg-shield-icon {
+  color: #721c24;
+}
+
+.pg-notification-text {
+  font-weight: 500;
+  color: #856404;
+}
+
+.pg-health-warning .pg-notification-text {
+  color: #721c24;
+}
+
+.pg-notification-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Buttons */
+.pg-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pg-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pg-btn:active {
+  transform: translateY(0);
+}
+
+.pg-btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.pg-btn-primary:hover {
+  background: #0056b3;
+}
+
+.pg-btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.pg-btn-secondary:hover {
+  background: #545b62;
+}
+
+.pg-btn-text {
+  background: transparent;
+  color: #6c757d;
+  text-decoration: underline;
+}
+
+.pg-btn-text:hover {
+  color: #495057;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Highlights Container */
+.pg-highlights-container {
+  margin: 8px 0;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: #f8f9fa;
+  animation: pgFadeIn 0.3s ease-out;
+}
+
+.pg-text-preview {
+  padding: 12px;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Highlight Styles */
+.pg-highlight {
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 500;
+  position: relative;
+  cursor: help;
+}
+
+.pg-highlight-email {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border-bottom: 2px solid #2196f3;
+}
+
+.pg-highlight-phone {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+  border-bottom: 2px solid #9c27b0;
+}
+
+.pg-highlight-ssn {
+  background-color: #ffebee;
+  color: #c62828;
+  border-bottom: 2px solid #f44336;
+}
+
+.pg-highlight-credit {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border-bottom: 2px solid #ff9800;
+}
+
+.pg-highlight-date {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+  border-bottom: 2px solid #4caf50;
+}
+
+.pg-highlight-address {
+  background-color: #fce4ec;
+  color: #ad1457;
+  border-bottom: 2px solid #e91e63;
+}
+
+.pg-highlight-medical {
+  background-color: #ffcdd2;
+  color: #d32f2f;
+  border-bottom: 2px solid #f44336;
+  font-weight: 600;
+}
+
+.pg-highlight-mental {
+  background-color: #f8bbd9;
+  color: #880e4f;
+  border-bottom: 2px solid #e91e63;
+  font-weight: 600;
+}
+
+.pg-highlight-default {
+  background-color: #f5f5f5;
+  color: #424242;
+  border-bottom: 2px solid #9e9e9e;
+}
+
+/* Animations */
+@keyframes pgSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .pg-notification-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .pg-notification-actions {
+    justify-content: center;
+  }
+  
+  .pg-btn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .pg-notification-bar {
+    border-width: 2px;
+  }
+  
+  .pg-highlight {
+    border-width: 3px;
+    font-weight: 700;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .pg-notification-bar,
+  .pg-highlights-container {
+    animation: none;
+  }
+  
+  .pg-btn {
+    transition: none;
+  }
+  
+  .pg-btn:hover {
+    transform: none;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .pg-notification-bar {
+    background: linear-gradient(135deg, #3d3d3d 0%, #2d2d2d 100%);
+    border-color: #4d4d4d;
+    color: #f0f0f0;
+  }
+  
+  .pg-notification-bar.pg-health-warning {
+    background: linear-gradient(135deg, #4d1f1f 0%, #3d1515 100%);
+    border-color: #5d2525;
+    color: #ffcccb;
+  }
+  
+  .pg-highlights-container {
+    background: #2d2d2d;
+    border-color: #4d4d4d;
+  }
+  
+  .pg-text-preview {
+    color: #f0f0f0;
+  }
+}

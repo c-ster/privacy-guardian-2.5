@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Guardian 2.5 - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="options-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <div>
+            <h1>Privacy Guardian 2.5</h1>
+            <p>Advanced PII/PHI Protection Settings</p>
+          </div>
+        </div>
+        <div class="status-section">
+          <div class="status-indicator" id="statusIndicator">
+            <span class="status-dot"></span>
+            <span class="status-text">Active</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="options-main">
+      <!-- General Settings -->
+      <section class="settings-section">
+        <h2 class="section-title">General Settings</h2>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="enabledGlobally" checked>
+              <span class="checkmark"></span>
+              <div class="setting-info">
+                <h3>Enable Privacy Guardian</h3>
+                <p>Activate PII/PHI detection across all supported sites</p>
+              </div>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="showRiskWarnings" checked>
+              <span class="checkmark"></span>
+              <div class="setting-info">
+                <h3>Show Risk Warnings</h3>
+                <p>Display detailed risk explanations when sensitive data is detected</p>
+              </div>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="pseudonymizationEnabled" checked>
+              <span class="checkmark"></span>
+              <div class="setting-info">
+                <h3>Enable Pseudonymization</h3>
+                <p>Allow replacement of sensitive data with consistent placeholders</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detection Categories -->
+      <section class="settings-section">
+        <h2 class="section-title">Detection Categories</h2>
+        <div class="category-grid">
+          <div class="category-group">
+            <h3 class="category-title">Personal Information (PII)</h3>
+            <div class="category-items">
+              <label class="category-item">
+                <input type="checkbox" id="cat-email" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Email Addresses</span>
+                <span class="confidence-badge">95%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-phone" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Phone Numbers</span>
+                <span class="confidence-badge">90%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-ssn" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Social Security Numbers</span>
+                <span class="confidence-badge">95%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-credit" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Credit Card Numbers</span>
+                <span class="confidence-badge">90%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-dob" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Dates of Birth</span>
+                <span class="confidence-badge">70%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-address" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Physical Addresses</span>
+                <span class="confidence-badge">80%</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="category-group">
+            <h3 class="category-title">Health Information (PHI)</h3>
+            <div class="category-items">
+              <label class="category-item">
+                <input type="checkbox" id="cat-medical" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Medical Conditions</span>
+                <span class="confidence-badge">80%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-mental" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Mental Health Information</span>
+                <span class="confidence-badge">85%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-medication" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Medications</span>
+                <span class="confidence-badge">75%</span>
+              </label>
+              <label class="category-item">
+                <input type="checkbox" id="cat-procedures" checked>
+                <span class="checkmark"></span>
+                <span class="category-name">Medical Procedures</span>
+                <span class="confidence-badge">70%</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Management -->
+      <section class="settings-section">
+        <h2 class="section-title">Site Management</h2>
+        <div class="site-management">
+          <div class="excluded-sites">
+            <h3>Excluded Sites</h3>
+            <p>Privacy Guardian is disabled on these domains:</p>
+            <div class="excluded-list" id="excludedList">
+              <div class="empty-state">No excluded sites</div>
+            </div>
+            <div class="add-site">
+              <input type="text" id="newSiteInput" placeholder="Enter domain (e.g., example.com)">
+              <button id="addSiteBtn" class="btn btn-primary">Add Site</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security & Compliance -->
+      <section class="settings-section">
+        <h2 class="section-title">Security & Compliance</h2>
+        <div class="security-info">
+          <div class="security-item">
+            <div class="security-icon">🔒</div>
+            <div class="security-details">
+              <h3>Local-Only Processing</h3>
+              <p>All PII/PHI detection happens on your device. No data is sent to external servers.</p>
+            </div>
+            <div class="security-status">✓ Active</div>
+          </div>
+          
+          <div class="security-item">
+            <div class="security-icon">🛡️</div>
+            <div class="security-details">
+              <h3>AES-256 Encryption</h3>
+              <p>Session data is encrypted using military-grade AES-256 encryption.</p>
+            </div>
+            <div class="security-status" id="encryptionStatus">⏳ Loading</div>
+          </div>
+          
+          <div class="security-item">
+            <div class="security-icon">📋</div>
+            <div class="security-details">
+              <h3>HIPAA/GDPR Compliance</h3>
+              <p>Built to meet healthcare and privacy regulatory requirements.</p>
+            </div>
+            <div class="security-status">✓ Compliant</div>
+          </div>
+          
+          <div class="security-item">
+            <div class="security-icon">🗑️</div>
+            <div class="security-details">
+              <h3>Session-Limited Storage</h3>
+              <p>All data is automatically purged when your browser session ends.</p>
+            </div>
+            <div class="security-status">✓ Active</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="settings-section">
+        <h2 class="section-title">Session Statistics</h2>
+        <div class="stats-dashboard">
+          <div class="stat-card">
+            <div class="stat-number" id="totalScans">0</div>
+            <div class="stat-label">Text Scans</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalDetections">0</div>
+            <div class="stat-label">Items Detected</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalProtected">0</div>
+            <div class="stat-label">Items Protected</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="risksPrevented">0</div>
+            <div class="stat-label">Risks Prevented</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advanced Settings -->
+      <section class="settings-section">
+        <h2 class="section-title">Advanced Settings</h2>
+        <div class="advanced-settings">
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="setting-info">
+                <h3>Detection Sensitivity</h3>
+                <p>Adjust the confidence threshold for PII/PHI detection</p>
+              </span>
+              <div class="slider-container">
+                <input type="range" id="sensitivitySlider" min="50" max="95" value="75" class="slider">
+                <span class="slider-value" id="sensitivityValue">75%</span>
+              </div>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <span class="setting-info">
+                <h3>Debounce Delay</h3>
+                <p>Delay before scanning text (lower = faster, higher = less CPU usage)</p>
+              </span>
+              <div class="slider-container">
+                <input type="range" id="debounceSlider" min="100" max="1000" value="500" step="100" class="slider">
+                <span class="slider-value" id="debounceValue">500ms</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="options-footer">
+      <div class="footer-actions">
+        <button id="resetBtn" class="btn btn-secondary">Reset to Defaults</button>
+        <button id="exportBtn" class="btn btn-secondary">Export Settings</button>
+        <button id="importBtn" class="btn btn-secondary">Import Settings</button>
+        <button id="saveBtn" class="btn btn-primary">Save Changes</button>
+      </div>
+      <div class="footer-info">
+        <p>Privacy Guardian 2.5 • Version 2.5.0 • <a href="#" id="helpLink">Help & Documentation</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <input type="file" id="importFile" accept=".json" style="display: none;">
+  <script src="options.js"></script>
+</body>
+</html>
